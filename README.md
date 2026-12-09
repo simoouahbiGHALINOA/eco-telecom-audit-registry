@@ -1,16 +1,14 @@
-# eco-telecom-audit-registry
+﻿# eco-telecom-audit-registry
 
-A tamper-evident audit registry that links records with cryptographic digest chains.
-
-## Domain
-
-This repository implements telecommunications operations behavior around circuits and service-event records.
+A Rust append-only telecommunications operations log. Each event is sequenced and linked to its predecessor by a SHA-256 digest, allowing the full exported chain to be verified for record edits, reordering, missing links, and timestamp regressions.
 
 ## Run
 
 ```powershell
 cargo run
 ```
+
+The library API is `AuditRegistry::append(timestamp, actor, event)`, `records()`, and `verify()`. Timestamps use one caller-selected integer unit. `verify_records` can validate a separately exported record slice.
 
 ## Validate
 
@@ -21,10 +19,8 @@ cargo test --all-targets
 cargo build --all-targets
 ```
 
-## Architecture
+See [Architecture](docs/architecture.md) and the [project site](docs/index.html).
 
-- Typed Rust domain model
-- Explicit error types
-- Deterministic selection or integrity logic
-- Unit tests
-- GitHub Actions CI
+## Integrity boundary
+
+The hash chain is tamper-evident, not a digital signature or external anchoring system. Anyone able to rewrite the complete history and its hashes can construct a new valid chain; persist checkpoints or signed roots outside this process when stronger audit guarantees are required.

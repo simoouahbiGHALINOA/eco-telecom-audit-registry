@@ -1,22 +1,20 @@
-use eco_telecom_audit_registry::{Item, select};
+use eco_telecom_audit_registry::AuditRegistry;
 
 fn main() {
-    let items = [
-        Item {
-            id: "primary".into(),
-            priority: 5,
-            active: true,
-        },
-        Item {
-            id: "secondary".into(),
-            priority: 2,
-            active: true,
-        },
-    ];
-    match select(&items, 1) {
-        Ok(selection) => println!("Telecommunications operations: {:?}", selection.selected),
+    let mut registry = AuditRegistry::new();
+    registry
+        .append(1_800_000_000, "provisioning", "circuit-created: C-104")
+        .expect("append event");
+    registry
+        .append(1_800_000_030, "assurance", "alarm-cleared: C-104")
+        .expect("append event");
+    match registry.verify() {
+        Ok(()) => println!(
+            "Verified {} telecommunications audit records.",
+            registry.records().len()
+        ),
         Err(error) => {
-            eprintln!("selection failed: {error:?}");
+            eprintln!("audit verification failed: {error}");
             std::process::exit(1);
         }
     }
