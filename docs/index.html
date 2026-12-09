@@ -1,0 +1,34 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An append-only telecom audit log with SHA-256 hash chaining and integrity verification.">
+  <title>Telecom Audit Registry</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #111827; color: #ecf2ff; }
+    body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.65; }
+    h1 { line-height: 1.15; color: #9de0c2; }
+    a { color: #90c9ff; }
+    code { color: #ffda8a; }
+    .card { padding: 1.25rem; border: 1px solid #39465e; border-radius: 12px; background: #1b2638; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Telecom Audit Registry</h1>
+    <p>An append-only Rust registry for telecommunications service events, with sequential records linked by SHA-256 and a verifier for the complete history.</p>
+    <section class="card">
+      <h2>Integrity checks</h2>
+      <ul>
+        <li>One-based sequence and predecessor linkage.</li>
+        <li>Canonical, length-prefixed record hashing.</li>
+        <li>Nondecreasing event timestamps and non-empty event identities.</li>
+        <li>Verification of in-memory records or exported record slices.</li>
+      </ul>
+      <p>The hash chain is tamper-evident, not a signature or external trust anchor. See the architecture notes for deployment boundaries.</p>
+    </section>
+    <p><a href="https://github.com/simoouahbighalinoa/eco-telecom-audit-registry">Source repository</a> · <a href="architecture.md">Architecture</a> · <a href="https://github.com/simoouahbighalinoa/eco-telecom-audit-registry/blob/main/README.md">README and validation commands</a></p>
+  </main>
+</body>
+</html>
